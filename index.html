@@ -809,29 +809,6 @@
             font-size: 18px;
         }
 
-        .debug-btns {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 10px;
-        }
-
-        .debug-btns button {
-            padding: 11px 7px;
-            color: var(--ink);
-            background: var(--paper-light);
-            border: 3px solid var(--ink);
-            border-radius: 7px;
-            font-weight: 900;
-            box-shadow: 3px 3px 0 var(--ink);
-            transition: 0.2s;
-        }
-
-        .debug-btns button:hover {
-            background: var(--yellow);
-            transform: translate(2px, 2px);
-            box-shadow: 1px 1px 0 var(--ink);
-        }
-
         .reset-button {
             margin-top: 18px;
             padding: 8px 12px;
@@ -1065,10 +1042,6 @@
 
             .stamp-card {
                 min-height: 260px;
-            }
-
-            .debug-btns {
-                grid-template-columns: repeat(2, 1fr);
             }
 
             .section-title {
@@ -1325,23 +1298,7 @@
             <button id="stopGpsButton" class="reset-button" type="button" onclick="stopGPS()" style="margin-left:8px;">
                 停止定位
             </button>
-
-            <h3 style="margin-top:22px;">
-                🧪 展示模式：點擊按鈕模擬抵達任務地點
-            </h3>
-
-            <div class="debug-btns">
-                <button onclick="openStage(1)">🏢 商教大樓</button>
-                <button onclick="openStage(2)">📚 圖書館</button>
-                <button onclick="openStage(3)">♻️ 回收場</button>
-                <button onclick="openStage(4)">🌳 機子大樓</button>
-                <button onclick="openStage(5)">🍳 餐飲大樓</button>
-                <button onclick="openStage(6)">🏃 司令台</button>
-                <button onclick="openStage(7)">🧑‍💼 行政大樓</button>
-                <button onclick="openStage(8)">🏠 學生宿舍</button>
-            </div>
-
-            <button class="reset-button" onclick="resetGame()">
+<button class="reset-button" onclick="resetGame()">
                 重設闖關進度
             </button>
 
@@ -1512,8 +1469,7 @@
         let voiceEnabled = true;
 
         function normalizeAnswer(value) {
-            return value
-                .trim()
+            return value.trim()
                 .toLowerCase()
                 .replace(/\s+/g, "")
                 .replace(/　/g, "");
@@ -1935,8 +1891,8 @@
                     setGpsStatus("📍 GPS 定位成功！誤差約 " +
                         Math.round(accuracy) + " 公尺，正在尋找附近任務……");
 
-                    // 嚴格限制在距離關卡座標 8 公尺內才會觸發題目。
-                    // 注意：手機 GPS 仍可能有定位誤差，實際判斷會受裝置與環境影響。
+                    // 抵達關卡附近 8 公尺內，就會自動跳出題目。
+                    // GPS 可能有誤差，實際觸發範圍會依手機與環境略有不同。
                     const triggerDistance = 8;
 
                     for (let id = 1; id <= 8; id++) {
