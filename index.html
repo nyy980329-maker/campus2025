@@ -1891,9 +1891,9 @@
                     setGpsStatus("📍 GPS 定位成功！誤差約 " +
                         Math.round(accuracy) + " 公尺，正在尋找附近任務……");
 
-                    // 抵達關卡附近 8 公尺內，就會自動跳出題目。
+                    // 抵達關卡附近 18 公尺內，就會自動跳出題目。
                     // GPS 可能有誤差，實際觸發範圍會依手機與環境略有不同。
-                    const triggerDistance = 8;
+                    const triggerDistance = 18;
 
                     for (let id = 1; id <= 8; id++) {
                         if (completed.has(id)) continue;
